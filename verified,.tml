@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+Download Ready
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+<h1>
+Verification Complete
+</h1>
+
+
+<p>
+Your download is ready.
+</p>
+
+
+<button id="download">
+Download GRM Executor
+</button>
+
+
+<p id="status"></p>
+
+
+</div>
+
+
+
+<script>
+
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+
+const token =
+params.get("token");
+
+
+
+const button =
+document.getElementById("download");
+
+
+const status =
+document.getElementById("status");
+
+
+
+if(!token){
+
+    status.innerText =
+    "Invalid verification.";
+
+    button.disabled=true;
+
+}
+
+
+
+button.onclick = ()=>{
+
+
+status.innerText =
+"Preparing download...";
+
+
+window.location.href =
+
+"https://grm.api.rubby-studios.com/download?token="
++
+encodeURIComponent(token);
+
+
+};
+
+
+</script>
+
+
+</body>
+
+</html>
